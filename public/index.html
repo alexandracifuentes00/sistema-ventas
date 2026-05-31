@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Administración de Ventas y Despachos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="brand">📦 Sistema de Ventas y Despachos</div>
+        <div class="menu">
+            <button onclick="cambiarSeccion('sec-productos')">🛒 Productos</button>
+            <button onclick="cambiarSeccion('sec-clientes')">🔍 Clientes y Órdenes</button>
+            <button onclick="cambiarSeccion('sec-crear')">➕ Nueva Órden</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="errorBox" class="alert error"></div>
+        <div id="successBox" class="alert success"></div>
+
+        <!-- SECCIÓN 1: Listado de Productos -->
+        <div id="sec-productos" class="section">
+            <h2>Listado de Productos en Bodega</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre del Producto</th>
+                        <th>Precio Unitario</th>
+                        <th>Existencias (Stock)</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaProductos"></tbody>
+            </table>
+        </div>
+
+        <!-- SECCIÓN 2: Órdenes por Cliente -->
+        <div id="sec-clientes" class="section" style="display:none;">
+            <h2>Buscar Órdenes por Cliente</h2>
+            <div class="search-box">
+                <input type="text" id="busquedaRut" placeholder="Ingrese RUT del cliente (Ej: 12345678-9)">
+                <button class="btn-primary" onclick="buscarOrdenesCliente()">Consultar</button>
+            </div>
+            <div id="resultadoCliente" style="margin-top: 15px; font-weight: bold; color: #0033a0;"></div>
+            <div id="listaOrdenes" class="orders-grid"></div>
+        </div>
+
+        <!-- SECCIÓN 3: Generar Nueva Orden -->
+        <div id="sec-crear" class="section" style="display:none;">
+            <h2>Formulario de Compra (Simulación Transaccional)</h2>
+            <div class="card">
+                <div class="form-group">
+                    <label for="selectCliente">1. Seleccionar Cliente Propietario</label>
+                    <select id="selectCliente" onchange="cargarDireccionesCliente()"></select>
+                </div>
+                <div class="form-group">
+                    <label for="selectDireccion">2. Dirección de Despacho Asociada</label>
+                    <select id="selectDireccion"></select>
+                </div>
+                
+                <h3>3. Seleccionar Ítems y Cantidad</h3>
+                <div class="item-selector">
+                    <select id="selectProducto"></select>
+                    <input type="number" id="inputCantidad" value="1" min="1" style="width: 80px; padding: 8px;">
+                    <button class="btn-primary" onclick="agregarItemALaLista()">Agregar Ítem</button>
+                </div>
+
+                <table style="margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Subtotal</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaCarrito"></tbody>
+                </table>
+
+                <div class="total-bar">
+                    Total a pagar: <span id="textoTotal">$0</span>
+                </div>
+
+                <button class="btn-success" onclick="procesarOrdenCompra()" style="margin-top: 20px; width: 100%;">💸 Confirmar y Generar Orden (POST)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
